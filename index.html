@@ -1,0 +1,947 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Shreyansh (VitalityUser · @vitality_user) — Developer &amp; UI Director Portfolio</title>
+  <meta name="description" content="Portfolio of Shreyansh (VitalityUser / @vitality_user): UI Designer, Android/Windows/macOS Developer building WinLock, Plexo Android, and Wifi-Haptic-Gyro-Gamepad." />
+  <meta name="author" content="Shreyansh (VitalityUser)" />
+  <link rel="canonical" href="https://vitalityuser.github.io/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://vitalityuser.github.io/" />
+  <meta property="og:title" content="Shreyansh (VitalityUser · @vitality_user) — Developer &amp; UI Portfolio" />
+  <meta property="og:description" content="With great power comes great commits. Build · Lift · Repeat. Open-source apps for Android, Windows &amp; macOS." />
+  <meta property="og:image" content="https://vitalityuser.github.io/assets/hero_character.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/jpeg" href="assets/ink_character.jpg" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Shreyansh",
+    "alternateName": ["VitalityUser", "vitality_user"],
+    "url": "https://vitalityuser.github.io/",
+    "image": "https://vitalityuser.github.io/assets/hero_character.jpg",
+    "sameAs": [
+      "https://github.com/VitalityUser",
+      "https://www.instagram.com/vitality_user/",
+      "https://www.threads.net/@vitality_user"
+    ],
+    "description": "Developer & UI Director building open-source software across Android, Windows, and macOS including WinLock, Plexo Android, and Wifi-Haptic-Gyro-Gamepad."
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Geist+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --paper: #ecebe6;
+      --paper-2: #e3e1da;
+      --ink: #111112;
+      --muted: #5a5a56;
+      --black: #0d0d0f;
+      --red: #e11d48;
+      --red-glow: rgba(225, 29, 72, 0.42);
+      --white: #ffffff;
+      --grid: rgba(17, 17, 18, 0.055);
+      --display: "Syne", sans-serif;
+      --sans: "Plus Jakarta Sans", system-ui, sans-serif;
+      --mono: "Geist Mono", ui-monospace, monospace;
+      --sig: "Caveat", cursive;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      color: var(--ink);
+      background-color: var(--paper);
+      background-image:
+        linear-gradient(to right, var(--grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+      background-size: 38px 38px;
+      line-height: 1.5;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Top Minimal Bar */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px 0 8px;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    .top-nav {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .top-nav a {
+      color: var(--ink);
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .top-nav a:hover {
+      background: var(--ink);
+      color: var(--white);
+    }
+
+    /* Giant Video-Style Typographic Masthead (PORTF [INK CHAR] LIO) */
+    .masthead {
+      position: relative;
+      padding: 18px 0 10px;
+    }
+
+    .role-tag {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .wordmark-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: nowrap;
+      gap: 2px;
+      position: relative;
+      user-select: none;
+    }
+
+    .wordmark-text {
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: clamp(2.8rem, 11vw, 8.6rem);
+      line-height: 0.88;
+      letter-spacing: -0.04em;
+      color: var(--ink);
+      text-transform: uppercase;
+    }
+
+    .ink-badge {
+      position: relative;
+      width: clamp(54px, 9.2vw, 122px);
+      height: clamp(66px, 11vw, 146px);
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 0 2px;
+    }
+
+    .ink-badge img {
+      width: 100%;
+      height: 86%;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+      filter: contrast(1.22) brightness(1.04);
+      -webkit-mask-image: radial-gradient(ellipse 68% 72% at 50% 48%, #000 58%, transparent 94%);
+      mask-image: radial-gradient(ellipse 68% 72% at 50% 48%, #000 58%, transparent 94%);
+      animation: subtleFloat 4.5s ease-in-out infinite;
+    }
+
+    @keyframes subtleFloat {
+      0%, 100% { transform: translateY(0px) rotate(-1deg); }
+      50% { transform: translateY(-4px) rotate(1.5deg); }
+    }
+
+    .ink-signature {
+      font-family: var(--sig);
+      font-size: clamp(0.85rem, 1.3vw, 1.15rem);
+      color: var(--ink);
+      margin-top: -10px;
+      transform: rotate(-6deg);
+      white-space: nowrap;
+    }
+
+    .year-tag {
+      position: absolute;
+      right: 0;
+      top: 10px;
+      font-family: var(--mono);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .ornament-rule {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 14px 0 28px;
+    }
+
+    .ornament-rule .line {
+      flex: 1;
+      height: 1px;
+      background: rgba(17, 17, 18, 0.16);
+    }
+
+    .ornament-glyphs {
+      display: flex;
+      gap: 12px;
+      font-size: 0.9rem;
+      color: var(--ink);
+      letter-spacing: 0.2em;
+    }
+
+    /* 3-Column Editorial Poster Grid */
+    .poster-grid {
+      display: grid;
+      grid-template-columns: 270px 1.25fr 0.95fr;
+      gap: 28px;
+      align-items: start;
+      padding-bottom: 34px;
+    }
+
+    /* Left Column: Figma Selection Bounding Frame */
+    .select-box {
+      position: relative;
+      border: 1.5px solid var(--red);
+      padding: 8px;
+      background: rgba(255, 255, 255, 0.35);
+      transition: transform 0.25s ease;
+    }
+
+    .select-box:hover { transform: translateY(-3px); }
+
+    .handle {
+      position: absolute;
+      width: 9px;
+      height: 9px;
+      background: var(--white);
+      border: 1.5px solid var(--red);
+    }
+    .h-tl { top: -5px; left: -5px; }
+    .h-tr { top: -5px; right: -5px; }
+    .h-bl { bottom: -5px; left: -5px; }
+    .h-br { bottom: -5px; right: -5px; }
+
+    .select-meta {
+      position: absolute;
+      top: -22px;
+      left: 0;
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      color: var(--red);
+      font-weight: 600;
+    }
+
+    .photo-frame {
+      width: 100%;
+      aspect-ratio: 3 / 4.2;
+      overflow: hidden;
+      background: #141416;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      transition: opacity 0.25s ease;
+    }
+
+    .pose-switcher {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .pose-btn {
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      padding: 6px 4px;
+      border: 1px solid rgba(17, 17, 18, 0.16);
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--ink);
+      cursor: pointer;
+      text-transform: uppercase;
+      transition: all 0.16s ease;
+    }
+
+    .pose-btn.active, .pose-btn:hover {
+      background: var(--ink);
+      color: var(--white);
+      border-color: var(--ink);
+    }
+
+    /* Center Column: HELLO + Bio + Highlights */
+    .hello-title {
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: clamp(2.6rem, 4.4vw, 3.8rem);
+      line-height: 0.92;
+      margin: 0 0 12px;
+      letter-spacing: -0.03em;
+    }
+
+    .identity-line {
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 10px;
+    }
+
+    .identity-line span {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--red);
+      margin-left: 6px;
+    }
+
+    .bio-copy {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin: 0 0 18px;
+      max-width: 440px;
+    }
+
+    .bio-quote {
+      background: rgba(255, 255, 255, 0.72);
+      border-left: 3px solid var(--red);
+      padding: 12px 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .bio-quote small {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .sub-heading {
+      font-family: var(--display);
+      font-size: 0.98rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin: 20px 0 10px;
+    }
+
+    .highlights-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .hi-pill {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid rgba(17, 17, 18, 0.12);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-weight: 500;
+    }
+
+    /* Right Column: App-Tile Skills + Public Stats */
+    .skill-tiles {
+      display: grid;
+      grid-template-columns: repeat(3, 62px);
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .tile {
+      width: 62px;
+      height: 62px;
+      border-radius: 14px;
+      background: #121215;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 10px 22px rgba(17, 17, 18, 0.16);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .tile:hover {
+      transform: translateY(-4px) scale(1.04);
+      border-color: var(--red);
+    }
+
+    .tile b {
+      font-family: var(--display);
+      font-size: 1.12rem;
+      line-height: 1;
+    }
+
+    .tile span {
+      font-family: var(--mono);
+      font-size: 0.56rem;
+      color: #a1a1aa;
+      margin-top: 3px;
+    }
+
+    .exp-list {
+      display: grid;
+      gap: 12px;
+      font-size: 0.86rem;
+    }
+
+    .exp-item strong { display: block; font-size: 0.9rem; }
+    .exp-item span { color: var(--muted); font-size: 0.8rem; }
+
+    .social-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .btn-zine {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--ink);
+      color: var(--white);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      transition: transform 0.18s ease, background 0.18s ease;
+    }
+
+    .btn-zine:hover { transform: translateY(-2px); background: var(--red); }
+
+    .btn-zine-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--ink);
+      border: 1px solid rgba(17, 17, 18, 0.18);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      transition: transform 0.18s ease;
+    }
+
+    .btn-zine-outline:hover { transform: translateY(-2px); border-color: var(--ink); }
+
+    /* Torn-Paper Kinetic Dark Marquee Band */
+    .torn-band {
+      position: relative;
+      margin-top: 24px;
+      background: var(--black);
+      color: var(--white);
+      overflow: hidden;
+    }
+
+    .torn-edge-top, .torn-edge-bottom {
+      display: block;
+      width: 100%;
+      height: 44px;
+      position: relative;
+      z-index: 4;
+    }
+
+    .torn-stage {
+      position: relative;
+      min-height: 360px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 20px 0 0;
+    }
+
+    .marquee-track {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      width: max-content;
+      transform: translateY(-50%);
+      display: flex;
+      gap: 36px;
+      animation: marqueeScroll 24s linear infinite;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .marquee-item {
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: clamp(3.4rem, 9vw, 7.2rem);
+      line-height: 1;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      color: rgba(255, 255, 255, 0.94);
+      white-space: nowrap;
+    }
+
+    .marquee-item .star { color: var(--red); margin: 0 18px; }
+
+    @keyframes marqueeScroll {
+      from { transform: translate(0, -50%); }
+      to { transform: translate(-50%, -50%); }
+    }
+
+    .hero-character-wrap {
+      position: relative;
+      z-index: 3;
+      width: 340px;
+      max-width: 82vw;
+      height: 350px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .hero-character-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center bottom;
+      mix-blend-mode: lighten;
+      -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
+      mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
+      filter: drop-shadow(0 0 28px var(--red-glow));
+    }
+
+    /* Public GitHub Projects Section */
+    .projects-section {
+      padding: 68px 0 72px;
+    }
+
+    .proj-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 30px;
+    }
+
+    .proj-head h2 {
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: clamp(2rem, 4.2vw, 3.1rem);
+      line-height: 0.98;
+      margin: 0;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+    }
+
+    .proj-head p {
+      margin: 0;
+      max-width: 440px;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .proj-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .proj-card {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1.5px solid rgba(17, 17, 18, 0.12);
+      border-radius: 22px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      box-shadow: 0 14px 34px rgba(17, 17, 18, 0.05);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .proj-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--ink);
+      box-shadow: 0 22px 44px rgba(17, 17, 18, 0.11);
+    }
+
+    .proj-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .proj-num {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .lang-badge {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--white);
+    }
+
+    .proj-card h3 {
+      font-family: var(--display);
+      font-size: 1.38rem;
+      font-weight: 800;
+      margin: 12px 0 8px;
+      letter-spacing: -0.02em;
+    }
+
+    .proj-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    .topic-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 14px;
+    }
+
+    .topic-chip {
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--paper);
+      border: 1px solid rgba(17, 17, 18, 0.1);
+      color: var(--ink);
+    }
+
+    .proj-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(17, 17, 18, 0.08);
+    }
+
+    /* Footer */
+    .footer-bar {
+      padding: 26px 0 54px;
+      border-top: 1px solid rgba(17, 17, 18, 0.14);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .footer-links a {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .footer-links a:hover { color: var(--red); text-decoration: underline; }
+
+    @media (max-width: 960px) {
+      .poster-grid { grid-template-columns: 1fr; }
+      .select-box { max-width: 300px; }
+      .proj-grid { grid-template-columns: 1fr; }
+      .year-tag { position: static; margin-left: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- Top Bar -->
+    <header class="top-bar">
+      <span>@vitality_user · Github.com/VitalityUser</span>
+      <nav class="top-nav" aria-label="Primary Navigation">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="https://github.com/VitalityUser" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="https://www.instagram.com/vitality_user/" target="_blank" rel="noopener">Instagram ↗</a>
+      </nav>
+    </header>
+
+    <!-- Masthead: Video-style PORTFOLIO with Custom Ink Character Inside -->
+    <section class="masthead">
+      <div class="role-tag">Developer / UI Director</div>
+      <div class="wordmark-row">
+        <span class="wordmark-text">PORTF</span>
+        <div class="ink-badge" title="Custom Character — Shreyansh (VitalityUser)">
+          <img src="assets/ink_character.jpg" alt="Custom black and white ink illustration of Shreyansh" />
+          <span class="ink-signature">Shreyansh</span>
+        </div>
+        <span class="wordmark-text">LIO</span>
+        <span class="year-tag">2026</span>
+      </div>
+
+      <div class="ornament-rule" aria-hidden="true">
+        <div class="line"></div>
+        <div class="ornament-glyphs">✦ ❖ ♣ ✦</div>
+        <div class="line"></div>
+      </div>
+    </section>
+
+    <!-- 3-Column Poster Grid -->
+    <section id="about" class="poster-grid">
+      <!-- Left: Interactive Figma Bounding-Box Cutout -->
+      <div>
+        <div class="select-box" id="selectBox">
+          <span class="select-meta">vitality_frame · 320×448</span>
+          <span class="handle h-tl"></span>
+          <span class="handle h-tr"></span>
+          <span class="handle h-bl"></span>
+          <span class="handle h-br"></span>
+          <div class="photo-frame">
+            <img id="poseImg" src="assets/pose_full.jpg" alt="Shreyansh (@vitality_user) in black blazer" />
+          </div>
+          <div class="pose-switcher">
+            <button type="button" class="pose-btn active" data-src="assets/pose_full.jpg">Look 01</button>
+            <button type="button" class="pose-btn" data-src="assets/pose_portrait.jpg">Look 02</button>
+            <button type="button" class="pose-btn" data-src="assets/hero_character.jpg">Avatar</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Center: HELLO + Bio & Instagram Info -->
+      <div>
+        <h1 class="hello-title">HELLO</h1>
+        <div class="identity-line">
+          ShReYANSH 🔥 <span>@vitality_user · VitalityUser</span>
+        </div>
+        <p class="bio-copy">
+          Just a normal guy who loves tech — building fast, privacy-first open-source software across Android, Windows, and macOS with custom UI design &amp; art direction.
+        </p>
+
+        <div class="bio-quote">
+          “With great power comes great commits 🕸️ · ⚡ Build · Lift · Repeat”
+          <small>Instagram @vitality_user · 714 Followers · 15 Posts · Threads @vitality_user</small>
+        </div>
+
+        <div class="sub-heading">Instagram Highlights</div>
+        <div class="highlights-row">
+          <span class="hi-pill">Reconstructing🥷</span>
+          <span class="hi-pill">Reflections</span>
+          <span class="hi-pill">Miles</span>
+          <span class="hi-pill">Family ❤️</span>
+          <span class="hi-pill">Elsewhere ⚲</span>
+        </div>
+
+        <div class="social-row">
+          <a class="btn-zine" href="#projects">Explore Public Repos ↓</a>
+          <a class="btn-zine-outline" href="https://www.instagram.com/vitality_user/" target="_blank" rel="noopener">Instagram @vitality_user ↗</a>
+          <a class="btn-zine-outline" href="https://github.com/VitalityUser" target="_blank" rel="noopener">GitHub @VitalityUser ↗</a>
+        </div>
+      </div>
+
+      <!-- Right: App-Icon Stack Tiles + Public Activity -->
+      <div>
+        <div class="sub-heading" style="margin-top:0;">Core Stack</div>
+        <div class="skill-tiles">
+          <div class="tile" title="Kotlin & Jetpack Compose"><b>Kt</b><span>KOTLIN</span></div>
+          <div class="tile" title="C# & .NET 8 WPF"><b>C#</b><span>.NET 8</span></div>
+          <div class="tile" title="Python Companion Servers"><b>Py</b><span>PYTHON</span></div>
+          <div class="tile" title="Network & UDP Protocols"><b>Net</b><span>UDP/TCP</span></div>
+          <div class="tile" title="Argon2id, AES-256 & DPAPI"><b>Sec</b><span>CRYPTO</span></div>
+          <div class="tile" title="UI Design & Art Direction"><b>Ui</b><span>DESIGN</span></div>
+        </div>
+
+        <div class="sub-heading">Releases &amp; Craft</div>
+        <div class="exp-list">
+          <div class="exp-item">
+            <strong>WinLock v1.0.0 — Dec 2026</strong>
+            <span>Windows 10/11 App Locker, AES-256 Vault &amp; Bento Privacy Guard</span>
+          </div>
+          <div class="exp-item">
+            <strong>Plexo Android v1.0.0 — Nov 2026</strong>
+            <span>Vitality Frosted Sage Edition · Wi-Fi + 5G Download Bonder</span>
+          </div>
+          <div class="exp-item">
+            <strong>Wifi-Haptic-Gyro-Gamepad v1.0.0 — Nov 2026</strong>
+            <span>Sub-2ms Wireless Xbox 360 &amp; macOS Controller with Rumble</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Torn-Paper Kinetic Black Marquee + Crimson-Rimmed Hero Character -->
+  <section class="torn-band" aria-label="Dynamic Character Showcase">
+    <svg class="torn-edge-top" viewBox="0 0 1200 44" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,0 L1200,0 L1200,18 L1130,36 L1060,12 L985,34 L910,16 L840,38 L765,14 L690,32 L610,10 L535,36 L460,14 L385,38 L310,16 L235,34 L160,12 L80,32 L0,16 Z" fill="#ecebe6" />
+    </svg>
+
+    <div class="torn-stage">
+      <div class="marquee-track" aria-hidden="true">
+        <span class="marquee-item">SHREYANSH <span class="star">✦</span> VITALITYUSER <span class="star">✦</span> @VITALITY_USER <span class="star">✦</span> BUILD · LIFT · REPEAT <span class="star">✦</span></span>
+        <span class="marquee-item">SHREYANSH <span class="star">✦</span> VITALITYUSER <span class="star">✦</span> @VITALITY_USER <span class="star">✦</span> BUILD · LIFT · REPEAT <span class="star">✦</span></span>
+      </div>
+
+      <div class="hero-character-wrap">
+        <img src="assets/hero_character.jpg" alt="Custom stylized blazer character portrait of Shreyansh (VitalityUser) with crimson rim glow" />
+      </div>
+    </div>
+
+    <svg class="torn-edge-bottom" viewBox="0 0 1200 44" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,26 L75,8 L150,30 L225,10 L300,32 L380,12 L455,34 L530,10 L610,30 L685,12 L760,34 L840,10 L915,32 L995,12 L1070,34 L1140,14 L1200,28 L1200,44 L0,44 Z" fill="#ecebe6" />
+    </svg>
+  </section>
+
+  <!-- Public GitHub Projects -->
+  <div class="wrap">
+    <section id="projects" class="projects-section">
+      <div class="proj-head">
+        <div>
+          <div class="role-tag">Public GitHub Repositories</div>
+          <h2>Selected Builds.</h2>
+        </div>
+        <p>Public open-source software by <strong>Shreyansh (VitalityUser)</strong> across Windows security, Android networking, and low-latency wireless gaming.</p>
+      </div>
+
+      <div class="proj-grid">
+        <!-- Project 1: WinLock -->
+        <article class="proj-card">
+          <div>
+            <div class="proj-top">
+              <span class="proj-num">01 / v1.0.0</span>
+              <span class="lang-badge">C# · .NET 8</span>
+            </div>
+            <h3>WinLock</h3>
+            <p>Free Windows 11 &amp; 10 App Locker, Encrypted File Vault (AES-256) &amp; Privacy Guard with Argon2id custom PIN, Windows Hello biometrics, scheduled locks &amp; intruder alerts.</p>
+            <div class="topic-row">
+              <span class="topic-chip">app-locker</span>
+              <span class="topic-chip">argon2</span>
+              <span class="topic-chip">dpapi</span>
+              <span class="topic-chip">wpf</span>
+              <span class="topic-chip">windows-hello</span>
+            </div>
+          </div>
+          <div class="proj-actions">
+            <a class="btn-zine" href="https://vitalityuser.github.io/WinLock/">Live Site ↗</a>
+            <a class="btn-zine-outline" href="https://github.com/VitalityUser/WinLock">GitHub Repo</a>
+          </div>
+        </article>
+
+        <!-- Project 2: Plexo Android -->
+        <article class="proj-card">
+          <div>
+            <div class="proj-top">
+              <span class="proj-num">02 / v1.0.0</span>
+              <span class="lang-badge">KOTLIN</span>
+            </div>
+            <h3>Plexo Android</h3>
+            <p>Multi-network Android download manager bonding Wi-Fi, 5G/4G cellular, USB-C Ethernet, and Bluetooth tethering simultaneously with per-socket binding for 2x faster downloads.</p>
+            <div class="topic-row">
+              <span class="topic-chip">channel-bonding</span>
+              <span class="topic-chip">jetpack-compose</span>
+              <span class="topic-chip">dual-network</span>
+              <span class="topic-chip">open-source</span>
+            </div>
+          </div>
+          <div class="proj-actions">
+            <a class="btn-zine" href="https://vitalityuser.github.io/plexo-android/">Live Site ↗</a>
+            <a class="btn-zine-outline" href="https://github.com/VitalityUser/plexo-android">GitHub Repo</a>
+          </div>
+        </article>
+
+        <!-- Project 3: Wifi-Haptic-Gyro-Gamepad -->
+        <article class="proj-card">
+          <div>
+            <div class="proj-top">
+              <span class="proj-num">03 / v1.0.0</span>
+              <span class="lang-badge">PYTHON · ANDROID</span>
+            </div>
+            <h3>Wifi-Haptic-Gyro-Gamepad</h3>
+            <p>Ultra-low latency (&lt;2ms UDP 120Hz) Android Wi-Fi game controller for Windows PC (Xbox 360 via ViGEmBus) &amp; macOS with Force Feedback Rumble, Gyro Aiming, Touchpad &amp; 4P Co-Op.</p>
+            <div class="topic-row">
+              <span class="topic-chip">vigembus</span>
+              <span class="topic-chip">force-feedback</span>
+              <span class="topic-chip">gyro-aiming</span>
+              <span class="topic-chip">macos</span>
+            </div>
+          </div>
+          <div class="proj-actions">
+            <a class="btn-zine" href="https://vitalityuser.github.io/Wifi-Haptic-Gyro-Gamepad/">Live Site ↗</a>
+            <a class="btn-zine-outline" href="https://github.com/VitalityUser/Wifi-Haptic-Gyro-Gamepad">GitHub Repo</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <footer class="footer-bar">
+      <div>
+        <strong>Shreyansh (VitalityUser)</strong> · @vitality_user · “With great power comes great commits 🕸️”
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/VitalityUser">GitHub</a>
+        <a href="https://www.instagram.com/vitality_user/">Instagram</a>
+        <a href="https://www.threads.net/@vitality_user">Threads</a>
+        <a href="https://vitalityuser.github.io/WinLock/">WinLock</a>
+        <a href="https://vitalityuser.github.io/plexo-android/">Plexo</a>
+        <a href="https://vitalityuser.github.io/Wifi-Haptic-Gyro-Gamepad/">ArachnidPad</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (() => {
+      const img = document.getElementById('poseImg');
+      const btns = document.querySelectorAll('.pose-btn');
+      btns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          btns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          img.style.opacity = '0.35';
+          setTimeout(() => {
+            img.src = btn.dataset.src;
+            img.style.opacity = '1';
+          }, 120);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

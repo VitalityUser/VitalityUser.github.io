@@ -1,0 +1,14 @@
+# Shreyansh (VitalityUser / @vitality_user)
+
+> Developer & UI Director building fast, privacy-first open-source software across Android, Windows, and macOS. "With great power comes great commits." Build · Lift · Repeat.
+
+## Profiles
+- GitHub: https://github.com/VitalityUser
+- Instagram: https://www.instagram.com/vitality_user/
+- Threads: https://www.threads.net/@vitality_user
+- Portfolio: https://vitalityuser.github.io/
+
+## Public Open-Source Projects
+- [WinLock](https://vitalityuser.github.io/WinLock/) (https://github.com/VitalityUser/WinLock): Windows 11 & 10 App Locker, Encrypted File Vault & Privacy Guard with Argon2id PIN, Windows Hello, Scheduled Locks & Intruder Alerts.
+- [Plexo Android](https://vitalityuser.github.io/plexo-android/) (https://github.com/VitalityUser/plexo-android): Multi-network Android download manager bonding Wi-Fi + 5G Cellular + USB-C Ethernet + Bluetooth for up to 2x faster downloads.
+- [Wifi-Haptic-Gyro-Gamepad / ArachnidPad](https://vitalityuser.github.io/Wifi-Haptic-Gyro-Gamepad/) (https://github.com/VitalityUser/Wifi-Haptic-Gyro-Gamepad): Ultra-low latency (<2ms) Android Wi-Fi game controller for Windows PC (Xbox 360) & macOS with Force Feedback Rumble, Gyro Aiming & Touchpad.
