@@ -267,7 +267,11 @@
       width: 100%;
       aspect-ratio: 3 / 4.2;
       overflow: hidden;
-      background: #141416;
+      background: #0b0b0d;
+      perspective: 900px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .photo-frame img {
@@ -277,6 +281,7 @@
       object-position: center top;
       display: block;
       transition: opacity 0.25s ease;
+      will-change: transform;
     }
 
     .pose-switcher {
@@ -764,13 +769,13 @@
           <span class="handle h-tr"></span>
           <span class="handle h-bl"></span>
           <span class="handle h-br"></span>
-          <div class="photo-frame">
-            <img id="poseImg" src="assets/pose_full.jpg" alt="Shreyansh (@vitality_user) in black blazer" />
+          <div class="photo-frame" id="poseFrame">
+            <img id="poseImg" src="assets/hero_character.jpg" alt="Shreyansh (@vitality_user) floating rotating character" />
           </div>
           <div class="pose-switcher">
-            <button type="button" class="pose-btn active" data-src="assets/pose_full.jpg">Look 01</button>
+            <button type="button" class="pose-btn active" data-src="assets/hero_character.jpg">Avatar</button>
+            <button type="button" class="pose-btn" data-src="assets/pose_full.jpg">Look 01</button>
             <button type="button" class="pose-btn" data-src="assets/pose_portrait.jpg">Look 02</button>
-            <button type="button" class="pose-btn" data-src="assets/hero_character.jpg">Avatar</button>
           </div>
         </div>
       </div>
@@ -989,6 +994,16 @@
       badge.addEventListener('pointerleave', () => { hoverYaw = null; });
 
       if (!reduce && rotor) {
+        const poseFrame = document.getElementById('poseFrame');
+        let frameHoverYaw = null;
+        if (poseFrame) {
+          poseFrame.addEventListener('pointermove', e => {
+            const r = poseFrame.getBoundingClientRect();
+            frameHoverYaw = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width - 0.5) * 2.2));
+          });
+          poseFrame.addEventListener('pointerleave', () => { frameHoverYaw = null; });
+        }
+
         const start = performance.now();
         const animate = now => {
           const t = (now - start) / 1000;
@@ -997,6 +1012,14 @@
           const tiltZ = Math.sin(t * 1.15) * 2.5;
           const rotY = phase * 22;
           rotor.style.transform = `translateY(${floatY.toFixed(2)}px) rotateY(${rotY.toFixed(2)}deg) rotateZ(${tiltZ.toFixed(2)}deg)`;
+
+          if (img) {
+            const p = frameHoverYaw !== null ? frameHoverYaw : Math.sin(t * 0.95);
+            const pfY = Math.sin(t * 1.9) * 6;
+            const prY = p * 18;
+            const prZ = Math.sin(t * 0.95) * 1.5;
+            img.style.transform = `translateY(${pfY.toFixed(2)}px) rotateY(${prY.toFixed(2)}deg) rotateZ(${prZ.toFixed(2)}deg) scale(1.03)`;
+          }
 
           let best = 0, bestDist = 9;
           layers.forEach((l, i) => {
