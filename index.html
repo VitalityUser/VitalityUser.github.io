@@ -264,17 +264,118 @@
     }
 
     .photo-frame {
+      position: relative;
       width: 100%;
       aspect-ratio: 3 / 4.2;
       overflow: hidden;
       background: #0b0b0d;
-      perspective: 900px;
+      perspective: 1100px;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
-    .photo-frame img {
+    .photo-frame.avatar-mode {
+      background-color: #efeee9;
+      background-image:
+        linear-gradient(to right, rgba(17, 17, 18, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(17, 17, 18, 0.06) 1px, transparent 1px);
+      background-size: 24px 24px;
+      cursor: grab;
+      touch-action: pan-y;
+    }
+
+    .photo-frame.avatar-mode.dragging {
+      cursor: grabbing;
+    }
+
+    .avatar-stage {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform-style: preserve-3d;
+      pointer-events: none;
+    }
+
+    .avatar-spinner {
+      position: relative;
+      width: 92%;
+      height: 92%;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    .avatar-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform-style: preserve-3d;
+    }
+
+    .avatar-face.front {
+      transform: translateZ(1.5px);
+    }
+
+    .avatar-face.back {
+      transform: rotateY(180deg) translateZ(1.5px);
+    }
+
+    .avatar-face img {
+      width: 100%;
+      height: 100%;
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      object-position: center bottom;
+      filter: drop-shadow(0 16px 20px rgba(17, 17, 18, 0.2));
+      pointer-events: none;
+      user-select: none;
+      will-change: filter;
+    }
+
+    .avatar-shadow {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      width: 52%;
+      height: 16px;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(17, 17, 18, 0.34) 0%, rgba(17, 17, 18, 0) 72%);
+      pointer-events: none;
+      will-change: transform, opacity;
+    }
+
+    .avatar-badge {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      z-index: 4;
+      font-family: var(--mono);
+      font-size: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(17, 17, 18, 0.8);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      cursor: pointer;
+      transition: background 0.16s ease, transform 0.16s ease;
+    }
+
+    .avatar-badge:hover {
+      background: var(--red);
+    }
+
+    .photo-frame .static-pose {
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -282,6 +383,15 @@
       display: block;
       transition: opacity 0.25s ease;
       will-change: transform;
+    }
+
+    .photo-frame.avatar-mode .static-pose {
+      display: none;
+    }
+
+    .photo-frame:not(.avatar-mode) .avatar-stage,
+    .photo-frame:not(.avatar-mode) .avatar-badge {
+      display: none;
     }
 
     .pose-switcher {
@@ -765,18 +875,30 @@
       <!-- Left: Interactive Figma Bounding-Box Cutout -->
       <div>
         <div class="select-box" id="selectBox">
-          <span class="select-meta">vitality_frame · 320×448</span>
+          <span class="select-meta">vitality_avatar · 360° float</span>
           <span class="handle h-tl"></span>
           <span class="handle h-tr"></span>
           <span class="handle h-bl"></span>
           <span class="handle h-br"></span>
-          <div class="photo-frame" id="poseFrame">
-            <img id="poseImg" src="assets/pose_full.jpg" alt="Shreyansh (@vitality_user) floating portrait" />
+          <div class="photo-frame avatar-mode" id="poseFrame">
+            <div class="avatar-stage" id="avatarStage">
+              <div class="avatar-shadow" id="avatarShadow"></div>
+              <div class="avatar-spinner" id="avatarSpinner">
+                <div class="avatar-face front">
+                  <img id="avatarFrontImg" src="assets/avatar_front.png" alt="Shreyansh pink Inter Miami jersey avatar front view" />
+                </div>
+                <div class="avatar-face back">
+                  <img id="avatarBackImg" src="assets/avatar_back.png" alt="Shreyansh pink Inter Miami jersey avatar back view" />
+                </div>
+              </div>
+            </div>
+            <button type="button" class="avatar-badge" id="avatarToggleBtn" title="Click to pause or resume rotation; drag frame to spin manually">360° · DRAG</button>
+            <img id="poseImg" class="static-pose" src="assets/avatar_portrait.jpg" alt="Shreyansh (@vitality_user) portrait" />
           </div>
           <div class="pose-switcher">
-            <button type="button" class="pose-btn active" data-src="assets/pose_full.jpg">Look 01</button>
-            <button type="button" class="pose-btn" data-src="assets/pose_portrait.jpg">Look 02</button>
-            <button type="button" class="pose-btn" data-src="assets/hero_closeup.png">Close-Up</button>
+            <button type="button" class="pose-btn active" data-mode="avatar">360° Spin</button>
+            <button type="button" class="pose-btn" data-mode="static" data-src="assets/avatar_portrait.jpg">Portrait</button>
+            <button type="button" class="pose-btn" data-mode="static" data-src="assets/hero_closeup.png">Close-Up</button>
           </div>
         </div>
       </div>
@@ -963,19 +1085,51 @@
 
   <script>
     (() => {
+      const poseFrame = document.getElementById('poseFrame');
       const img = document.getElementById('poseImg');
+      const avatarSpinner = document.getElementById('avatarSpinner');
+      const avatarShadow = document.getElementById('avatarShadow');
+      const avatarFrontImg = document.getElementById('avatarFrontImg');
+      const avatarBackImg = document.getElementById('avatarBackImg');
+      const avatarToggleBtn = document.getElementById('avatarToggleBtn');
+      const selectMeta = document.querySelector('#selectBox .select-meta');
       const btns = document.querySelectorAll('.pose-btn');
+
+      let currentMode = 'avatar';
+      let spinDeg = 0;
+      let spinPaused = false;
+      let isDragging = false;
+      let dragStartX = 0;
+      let dragStartDeg = 0;
+
       btns.forEach(btn => {
         btn.addEventListener('click', () => {
           btns.forEach(b => b.classList.remove('active'));
           btn.classList.add('active');
-          img.style.opacity = '0.35';
-          setTimeout(() => {
-            img.src = btn.dataset.src;
-            img.style.opacity = '1';
-          }, 120);
+          currentMode = btn.dataset.mode || 'static';
+
+          if (currentMode === 'avatar') {
+            poseFrame.classList.add('avatar-mode');
+            if (selectMeta) selectMeta.textContent = 'vitality_avatar · 360° float';
+          } else {
+            poseFrame.classList.remove('avatar-mode');
+            if (selectMeta) selectMeta.textContent = 'vitality_frame · 320×448';
+            img.style.opacity = '0.35';
+            setTimeout(() => {
+              img.src = btn.dataset.src;
+              img.style.opacity = '1';
+            }, 120);
+          }
         });
       });
+
+      if (avatarToggleBtn) {
+        avatarToggleBtn.addEventListener('click', e => {
+          e.stopPropagation();
+          spinPaused = !spinPaused;
+          avatarToggleBtn.textContent = spinPaused ? 'PAUSED · SPIN' : '360° · DRAG';
+        });
+      }
 
       const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
       const rotor = document.getElementById('inkRotor');
@@ -994,27 +1148,88 @@
       });
       badge.addEventListener('pointerleave', () => { hoverYaw = null; });
 
-      if (!reduce && rotor) {
-        const poseFrame = document.getElementById('poseFrame');
-        let frameHoverYaw = null;
-        if (poseFrame) {
-          poseFrame.addEventListener('pointermove', e => {
-            const r = poseFrame.getBoundingClientRect();
-            frameHoverYaw = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width - 0.5) * 2.2));
-          });
-          poseFrame.addEventListener('pointerleave', () => { frameHoverYaw = null; });
-        }
+      let frameHoverYaw = null;
+      if (poseFrame) {
+        poseFrame.addEventListener('pointerdown', e => {
+          if (currentMode !== 'avatar' || e.target === avatarToggleBtn) return;
+          isDragging = true;
+          dragStartX = e.clientX;
+          dragStartDeg = spinDeg;
+          poseFrame.classList.add('dragging');
+          if (poseFrame.setPointerCapture) poseFrame.setPointerCapture(e.pointerId);
+        });
+        poseFrame.addEventListener('pointermove', e => {
+          if (isDragging && currentMode === 'avatar') {
+            spinDeg = dragStartDeg + (e.clientX - dragStartX) * 1.15;
+            if (reduce && avatarSpinner) {
+              avatarSpinner.style.transform = `rotateY(${spinDeg.toFixed(2)}deg)`;
+            }
+            return;
+          }
+          const r = poseFrame.getBoundingClientRect();
+          frameHoverYaw = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width - 0.5) * 2.2));
+        });
+        const endDrag = () => {
+          if (!isDragging) return;
+          isDragging = false;
+          poseFrame.classList.remove('dragging');
+        };
+        poseFrame.addEventListener('pointerup', endDrag);
+        poseFrame.addEventListener('pointercancel', endDrag);
+        poseFrame.addEventListener('pointerleave', () => {
+          frameHoverYaw = null;
+          endDrag();
+        });
+      }
 
+      if (!reduce && (rotor || avatarSpinner)) {
         const start = performance.now();
-        const animate = now => {
-          const t = (now - start) / 1000;
-          const phase = hoverYaw !== null ? hoverYaw : Math.sin(t * 1.15);
-          const floatY = Math.sin(t * 2.4) * 5;
-          const tiltZ = Math.sin(t * 1.15) * 2.5;
-          const rotY = phase * 22;
-          rotor.style.transform = `translateY(${floatY.toFixed(2)}px) rotateY(${rotY.toFixed(2)}deg) rotateZ(${tiltZ.toFixed(2)}deg)`;
+        let lastNow = start;
 
-          if (img) {
+        const animate = now => {
+          const dt = Math.min(0.05, (now - lastNow) / 1000);
+          lastNow = now;
+          const t = (now - start) / 1000;
+
+          if (rotor) {
+            const phase = hoverYaw !== null ? hoverYaw : Math.sin(t * 1.15);
+            const floatY = Math.sin(t * 2.4) * 5;
+            const tiltZ = Math.sin(t * 1.15) * 2.5;
+            const rotY = phase * 22;
+            rotor.style.transform = `translateY(${floatY.toFixed(2)}px) rotateY(${rotY.toFixed(2)}deg) rotateZ(${tiltZ.toFixed(2)}deg)`;
+
+            let best = 0, bestDist = 9;
+            layers.forEach((l, i) => {
+              const d = Math.abs(phase - l.center);
+              if (d < bestDist) { bestDist = d; best = i; }
+            });
+            layers.forEach((l, i) => { l.el.style.opacity = i === best ? '1' : '0'; });
+          }
+
+          if (currentMode === 'avatar' && avatarSpinner) {
+            if (!isDragging && !spinPaused) {
+              spinDeg = (spinDeg + dt * 52) % 360;
+            }
+            const floatWave = Math.sin(t * 2.1);
+            const avFloatY = floatWave * -9;
+            const avTiltX = Math.sin(t * 1.4) * 3;
+            const avTiltZ = Math.sin(t * 1.05) * 2.2;
+            avatarSpinner.style.transform =
+              `translateY(${avFloatY.toFixed(2)}px) rotateX(${avTiltX.toFixed(2)}deg) rotateY(${spinDeg.toFixed(2)}deg) rotateZ(${avTiltZ.toFixed(2)}deg)`;
+
+            if (avatarShadow) {
+              const shadowScale = 1 - floatWave * 0.12;
+              const shadowOpacity = 0.86 - floatWave * 0.18;
+              avatarShadow.style.transform = `translateX(-50%) scale(${shadowScale.toFixed(3)})`;
+              avatarShadow.style.opacity = shadowOpacity.toFixed(3);
+            }
+
+            const rad = (spinDeg * Math.PI) / 180;
+            const shade = (1 - 0.14 * Math.abs(Math.sin(rad))).toFixed(3);
+            const faceFilter = `brightness(${shade}) drop-shadow(0 16px 20px rgba(17, 17, 18, 0.2))`;
+            if (avatarFrontImg) avatarFrontImg.style.filter = faceFilter;
+            if (avatarBackImg) avatarBackImg.style.filter = faceFilter;
+          } else if (img) {
             const p = frameHoverYaw !== null ? frameHoverYaw : Math.sin(t * 0.95);
             const pfY = Math.sin(t * 1.9) * 6;
             const prY = p * 18;
@@ -1022,12 +1237,6 @@
             img.style.transform = `translateY(${pfY.toFixed(2)}px) rotateY(${prY.toFixed(2)}deg) rotateZ(${prZ.toFixed(2)}deg) scale(1.03)`;
           }
 
-          let best = 0, bestDist = 9;
-          layers.forEach((l, i) => {
-            const d = Math.abs(phase - l.center);
-            if (d < bestDist) { bestDist = d; best = i; }
-          });
-          layers.forEach((l, i) => { l.el.style.opacity = i === best ? '1' : '0'; });
           requestAnimationFrame(animate);
         };
         requestAnimationFrame(animate);
