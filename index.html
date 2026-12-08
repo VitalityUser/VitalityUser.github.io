@@ -12,7 +12,7 @@
   <meta property="og:url" content="https://vitalityuser.github.io/" />
   <meta property="og:title" content="Shreyansh (VitalityUser · @vitality_user) — Developer &amp; UI Portfolio" />
   <meta property="og:description" content="With great power comes great commits. Build · Lift · Repeat. Open-source apps for Android, Windows &amp; macOS." />
-  <meta property="og:image" content="https://vitalityuser.github.io/assets/hero_character.jpg" />
+  <meta property="og:image" content="https://vitalityuser.github.io/assets/hero_closeup.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/jpeg" href="assets/ink_character.jpg" />
 
@@ -23,7 +23,7 @@
     "name": "Shreyansh",
     "alternateName": ["VitalityUser", "vitality_user"],
     "url": "https://vitalityuser.github.io/",
-    "image": "https://vitalityuser.github.io/assets/hero_character.jpg",
+    "image": "https://vitalityuser.github.io/assets/hero_closeup.png",
     "sameAs": [
       "https://github.com/VitalityUser",
       "https://www.instagram.com/vitality_user/",
@@ -531,9 +531,9 @@
     .hero-character-wrap {
       position: relative;
       z-index: 3;
-      width: 360px;
-      max-width: 84vw;
-      height: 360px;
+      width: 390px;
+      max-width: 88vw;
+      height: 370px;
       display: flex;
       align-items: flex-end;
       justify-content: center;
@@ -543,9 +543,9 @@
     .hero-character-wrap::before {
       content: "";
       position: absolute;
-      inset: 14% 12% 4%;
+      inset: 12% 10% 4%;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(225, 29, 72, 0.24) 0%, rgba(0, 0, 0, 0) 70%);
+      background: radial-gradient(circle, rgba(225, 29, 72, 0.28) 0%, rgba(0, 0, 0, 0) 70%);
       pointer-events: none;
       z-index: -1;
     }
@@ -555,15 +555,16 @@
       height: 100%;
       object-fit: contain;
       object-position: center bottom;
-      -webkit-mask-image: radial-gradient(ellipse 64% 84% at 50% 56%, rgba(0, 0, 0, 1) 48%, rgba(0, 0, 0, 0) 90%);
-      mask-image: radial-gradient(ellipse 64% 84% at 50% 56%, rgba(0, 0, 0, 1) 48%, rgba(0, 0, 0, 0) 90%);
+      -webkit-mask-image: linear-gradient(to bottom, #000 84%, transparent 100%);
+      mask-image: linear-gradient(to bottom, #000 84%, transparent 100%);
+      filter: drop-shadow(0 -2px 0 #e11d48) drop-shadow(2px 0 0 #e11d48) drop-shadow(-2px 0 0 #e11d48) drop-shadow(0 0 22px rgba(225, 29, 72, 0.42));
       animation: heroFloat 5s ease-in-out infinite;
       will-change: transform;
     }
 
     @keyframes heroFloat {
       0%, 100% { transform: translateY(0px) rotateY(-4deg); }
-      50% { transform: translateY(-8px) rotateY(4deg); }
+      50% { transform: translateY(-6px) rotateY(4deg); }
     }
 
     /* Public GitHub Projects Section */
@@ -770,12 +771,12 @@
           <span class="handle h-bl"></span>
           <span class="handle h-br"></span>
           <div class="photo-frame" id="poseFrame">
-            <img id="poseImg" src="assets/hero_character.jpg" alt="Shreyansh (@vitality_user) floating rotating character" />
+            <img id="poseImg" src="assets/pose_full.jpg" alt="Shreyansh (@vitality_user) floating portrait" />
           </div>
           <div class="pose-switcher">
-            <button type="button" class="pose-btn active" data-src="assets/hero_character.jpg">Avatar</button>
-            <button type="button" class="pose-btn" data-src="assets/pose_full.jpg">Look 01</button>
+            <button type="button" class="pose-btn active" data-src="assets/pose_full.jpg">Look 01</button>
             <button type="button" class="pose-btn" data-src="assets/pose_portrait.jpg">Look 02</button>
+            <button type="button" class="pose-btn" data-src="assets/hero_closeup.png">Close-Up</button>
           </div>
         </div>
       </div>
@@ -855,7 +856,7 @@
       </div>
 
       <div class="hero-character-wrap">
-        <img src="assets/hero_character.jpg" alt="Custom stylized blazer character portrait of Shreyansh (VitalityUser) with crimson rim glow" />
+        <img src="assets/hero_closeup.png" alt="Natural close-up portrait of Shreyansh (VitalityUser) with crimson silhouette outline" />
       </div>
     </div>
 
